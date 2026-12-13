@@ -44,5 +44,40 @@ public class SistemaGestionBiblioteca {
         mapa.mostrar();
         System.out.println("Total en Literatura: " + mapa.totalPorSeccion(1));
         mapa.estanteMasLleno();
+        System.out.println();
+        
+        System.out.println("\n===== LISTA ENLAZADA: PRESTAMOS =====");
+
+        ListaPrestamos prestamos = new ListaPrestamos();
+
+        // 1. Registro inicial de prestamos
+        System.out.println("\n1. Registro inicial de prestamos:");
+
+        prestamos.prestar(catalogo.buscarPorCodigo("L001"), "Luissani");
+        prestamos.prestar(catalogo.buscarPorCodigo("L006"), "Carlos");
+        prestamos.prestar(catalogo.buscarPorCodigo("L003"), "Luissani");
+
+        prestamos.mostrar();
+
+        System.out.println("\nTotal de prestamos de Luissani: "
+                + prestamos.contarPorUsuario("Luissani"));
+
+        // 2. Intento de prestar un libro que ya esta prestado
+        System.out.println("\n2. Intento de prestar L006 a Milthom:");
+
+        prestamos.prestar(catalogo.buscarPorCodigo("L006"), "Milthom");
+
+        // 3. Devolucion de libro
+        System.out.println("\n3. Devolucion del libro L006:");
+
+        if (prestamos.devolver("L006")) {
+            System.out.println("  -> Libro L006 devuelto correctamente.");
+        } else {
+            System.out.println("  -> No se encontro un prestamo para L006.");
+        }
+
+        System.out.println("\nPrestamos activos despues de la devolucion:");
+        prestamos.mostrar();
+
     }
 }
