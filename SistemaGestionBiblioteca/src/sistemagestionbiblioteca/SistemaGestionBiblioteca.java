@@ -216,9 +216,4 @@ public class SistemaGestionBiblioteca {
 
         OrdenamientoRecursivo.mostrarCatalogo(catalogo);
 
-        // FINAL
-        System.out.println("\n===== FIN DEL SISTEMA =====");
-        System.out.println("Todas las pruebas finalizaron.");
-
-    }
-}
+       
