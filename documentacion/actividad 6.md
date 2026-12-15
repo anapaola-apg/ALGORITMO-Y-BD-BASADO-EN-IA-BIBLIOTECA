@@ -1,5 +1,5 @@
 # Actividad 6: Grafos y Búsqueda — GrafoBiblioteca
-## Responsable: Luis Cristofer Siñani Yauri 
+### Responsable: Luis Cristofer Siñani Yauri 
 
 **Proyecto:** Sistema de Gestión de Biblioteca (ALGORITMO-Y-BD-BASADO-EN-IA-BIBLIOTECA)
 **Paquete:** `sistemagestionbiblioteca`
