@@ -1,4 +1,3 @@
-
 package sistemagestionbiblioteca;
 
 public class SistemaGestionBiblioteca {
@@ -17,7 +16,6 @@ public class SistemaGestionBiblioteca {
         // REGISTRO DE LIBROS
         // Secciones: 0 Ciencias, 1 Literatura,
         // 2 Historia, 3 Tecnologia.
-
         Libro[] nuevos = {
             new Libro("L001", "Cien anos de soledad",
                     "Garcia Marquez", "Literatura", 1, 0),
@@ -52,11 +50,9 @@ public class SistemaGestionBiblioteca {
 
         // ACTIVIDAD 2: VECTOR
         System.out.println("\n===== VECTOR: CATALOGO =====");
-
         catalogo.listar();
 
         System.out.println("\nBuscar libro L006:");
-
         Libro encontrado = catalogo.buscarPorCodigo("L006");
 
         if (encontrado != null) {
@@ -70,7 +66,6 @@ public class SistemaGestionBiblioteca {
 
         // ACTIVIDAD 2: MATRIZ
         System.out.println("\n===== MATRIZ: SECCIONES Y ESTANTES =====");
-
         mapa.mostrar();
 
         System.out.println("Total en Literatura: "
@@ -80,7 +75,6 @@ public class SistemaGestionBiblioteca {
 
         // ACTIVIDAD 3: LISTA ENLAZADA
         System.out.println("\n===== LISTA ENLAZADA: PRESTAMOS =====");
-
         System.out.println("\n1. Registro inicial de prestamos:");
 
         Libro libro1 = catalogo.buscarPorCodigo("L001");
@@ -106,104 +100,72 @@ public class SistemaGestionBiblioteca {
 
         // Intentar prestar un libro que ya esta prestado
         System.out.println("\n2. Intento de prestar L006 a Milthom:");
-
-        if (prestamos.prestar(
-                catalogo.buscarPorCodigo("L006"), "Milthom")) {
-
-            historial.registrarPrestamo(
-                    catalogo.buscarPorCodigo("L006"), "Milthom");
+        if (prestamos.prestar(catalogo.buscarPorCodigo("L006"), "Milthom")) {
+            historial.registrarPrestamo(catalogo.buscarPorCodigo("L006"), "Milthom");
         }
 
         // Devolucion de un libro
         System.out.println("\n3. Devolucion del libro L006:");
-
         NodoPrestamo prestamoDevuelto = prestamos.buscar("L006");
 
         if (prestamoDevuelto != null) {
-
             Libro libroDevuelto = prestamoDevuelto.libro;
             String usuarioDevuelto = prestamoDevuelto.usuario;
 
             if (prestamos.devolver("L006")) {
-
-                historial.registrarDevolucion(
-                        libroDevuelto, usuarioDevuelto);
-
-                System.out.println(
-                        "Libro L006 devuelto correctamente.");
+                historial.registrarDevolucion(libroDevuelto, usuarioDevuelto);
+                System.out.println("Libro L006 devuelto correctamente.");
             }
-
         } else {
-            System.out.println(
-                    "No se encontro un prestamo para L006.");
+            System.out.println("No se encontro un prestamo para L006.");
         }
 
         System.out.println("\nPrestamos activos despues de la devolucion:");
-
         prestamos.mostrar();
 
         // ACTIVIDAD 4: PILA LIFO
         System.out.println("\n===== ACTIVIDAD 4: PILA LIFO =====");
-
         historial.mostrarHistorial();
 
         System.out.println("\nConsultar ultima operacion:");
-
         historial.consultarCima();
 
         System.out.println("\nDeshaciendo la ultima operacion:");
-
         historial.deshacer(prestamos);
 
         System.out.println("\nPrestamos activos despues de deshacer:");
-
         prestamos.mostrar();
 
         System.out.println("\nHistorial actualizado:");
-
         historial.mostrarHistorial();
 
         // ACTIVIDAD 4: COLA FIFO
         System.out.println("\n===== ACTIVIDAD 4: COLA FIFO =====");
-
         System.out.println("\nRegistrar reservas:");
-
-        reservas.registrarReserva(
-                "Ana", catalogo.buscarPorCodigo("L001"));
-
-        reservas.registrarReserva(
-                "Milthom", catalogo.buscarPorCodigo("L003"));
-
+        reservas.registrarReserva("Ana", catalogo.buscarPorCodigo("L001"));
+        reservas.registrarReserva("Milthom", catalogo.buscarPorCodigo("L003"));
         reservas.mostrarReservas();
 
         System.out.println("\nConsultar primera reserva:");
-
         reservas.consultarPrimeraReserva();
 
         System.out.println("\nAtender primera reserva:");
-
         reservas.atenderReserva();
 
         System.out.println("\nReservas pendientes:");
-
         reservas.mostrarReservas();
 
         // ACTIVIDAD 5: ORDENAMIENTO RECURSIVO
         System.out.println("\n===== ACTIVIDAD 5: QUICKSORT RECURSIVO =====");
-
         OrdenamientoRecursivo.ordenarPorTitulo(catalogo);
 
         System.out.println("\nCatalogo ordenado alfabeticamente:");
-
         catalogo.listar();
 
         // ACTIVIDAD 5: BUSQUEDA RECURSIVA
         System.out.println("\n===== BUSQUEDA RECURSIVA =====");
-
         System.out.println("\nBuscar libro L006:");
-
-        Libro resultado = OrdenamientoRecursivo.buscarPorCodigo(
-                catalogo, "L006");
+        Libro resultado = OrdenamientoRecursivo.buscarPorCodigo(catalogo, "L006");
 
         if (resultado != null) {
             resultado.mostrar();
@@ -213,7 +175,43 @@ public class SistemaGestionBiblioteca {
 
         // RECORRIDO RECURSIVO
         System.out.println("\n===== RECORRIDO RECURSIVO =====");
-
         OrdenamientoRecursivo.mostrarCatalogo(catalogo);
 
-       
+        // ACTIVIDAD 6: GRAFOS Y BUSQUEDA (A*)
+        System.out.println("\n===== ACTIVIDAD 6: GRAFO Y RUTA AL LIBRO =====");
+        GrafoBiblioteca grafo = GrafoBiblioteca.crearGrafoBibliotecaPorDefecto();
+        grafo.mostrarMapaConexiones();
+
+        if (resultado != null) {
+            String nombreSeccion = obtenerNombreSeccion(resultado.seccion);
+            grafo.mostrarRutaParaLibro(
+                    resultado.codigo,
+                    resultado.titulo,
+                    nombreSeccion,
+                    resultado.estante
+            );
+        }
+
+        grafo.recorrerDFS("Recepcion");
+        grafo.buscarRutaMasCortaBFS("Recepcion", "Tecnologia");
+    }
+
+    private static String obtenerNombreSeccion(Object seccion) {
+        if (seccion == null) {
+            return "Tecnologia";
+        }
+        String valor = String.valueOf(seccion).trim();
+        switch (valor) {
+            case "0":
+                return "Ciencias";
+            case "1":
+                return "Literatura";
+            case "2":
+                return "Historia";
+            case "3":
+                return "Tecnologia";
+            default:
+                return valor;
+        }
+    }
+}
