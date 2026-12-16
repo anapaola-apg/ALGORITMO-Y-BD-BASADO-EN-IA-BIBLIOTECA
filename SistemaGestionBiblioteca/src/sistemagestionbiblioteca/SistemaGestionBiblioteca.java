@@ -194,6 +194,25 @@ public class SistemaGestionBiblioteca {
 
         grafo.recorrerDFS("Recepcion");
         grafo.buscarRutaMasCortaBFS("Recepcion", "Tecnologia");
+
+        // ACTIVIDAD 7: ARBOL DE DECISION BASADO EN IA BASICA
+        System.out.println("\n===== ACTIVIDAD 7: ARBOL DE DECISION (IA BASICA) =====");
+        ArbolRecomendacion arbol = new ArbolRecomendacion();
+        arbol.mostrarEstructuraArbol();
+
+        arbol.evaluarYRecomendar(catalogo, "Tecnologia", "Inteligencia", true, grafo);
+        arbol.evaluarYRecomendar(catalogo, "Literatura", "Novela", true, grafo);
+        arbol.listarRecomendacionesPorCategoria(catalogo, "Tecnologia");
+
+        // ACTIVIDAD 8: INTEGRACION FINAL DEL SISTEMA
+        System.out.println("\n===== ACTIVIDAD 8: INTEGRACION FINAL DEL SISTEMA =====");
+        System.out.println("Sistema integrado correctamente con todos los modulos:");
+        System.out.println("- CatalogoVector y MapaEstantes");
+        System.out.println("- ListaPrestamos");
+        System.out.println("- HistorialPila y ColaReservas");
+        System.out.println("- OrdenamientoRecursivo");
+        System.out.println("- GrafoBiblioteca");
+        System.out.println("- ArbolRecomendacion");
     }
 
     private static String obtenerNombreSeccion(Object seccion) {
