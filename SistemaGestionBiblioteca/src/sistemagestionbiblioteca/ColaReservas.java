@@ -1,5 +1,3 @@
-
-
 package sistemagestionbiblioteca;
 
 // Actividad 4: COLA para gestionar las reservas
@@ -30,6 +28,7 @@ public class ColaReservas {
 
     // Registrar una reserva: O(1)
     public void registrarReserva(String solicitante, Libro libro) {
+
         if (cantidad == reservas.length) {
             System.out.println("La cola de reservas esta llena.");
             return;
@@ -41,7 +40,9 @@ public class ColaReservas {
         }
 
         if (libro.disponible) {
-            System.out.println("El libro esta disponible. No necesita reserva.");
+            System.out.println(
+                "El libro esta disponible. No necesita reserva."
+            );
             return;
         }
 
@@ -52,27 +53,61 @@ public class ColaReservas {
         System.out.println("Reserva registrada para: " + solicitante);
     }
 
-    // Atender la primera reserva: O(1)
-    public void atenderReserva() {
+    // Atender la primera reserva solo si el libro esta disponible.
+    public void atenderReserva(ListaPrestamos prestamos) {
+
         if (estaVacia()) {
             System.out.println("No hay reservas pendientes.");
             return;
         }
 
+        if (prestamos == null) {
+            System.out.println("No se pudo comprobar el prestamo.");
+            return;
+        }
+
         Reserva reserva = reservas[frente];
 
-        System.out.println("\n--- RESERVA ATENDIDA ---");
-        System.out.println("Solicitante: " + reserva.solicitante);
-        System.out.println("Libro: " + reserva.libro.titulo);
-        System.out.println("Codigo: " + reserva.libro.codigo);
+        // Comprobar disponibilidad del libro.
+        if (!reserva.libro.disponible) {
 
-        reservas[frente] = null;
-        frente = (frente + 1) % reservas.length;
-        cantidad--;
+            System.out.println("\n--- RESERVA PENDIENTE ---");
+            System.out.println("Solicitante: " + reserva.solicitante);
+            System.out.println("Libro: " + reserva.libro.titulo);
+            System.out.println("Codigo: " + reserva.libro.codigo);
+
+            System.out.println(
+                "El libro sigue prestado. La reserva permanece en la cola."
+            );
+
+            return;
+        }
+
+        // Si esta disponible, registrar el prestamo.
+        if (prestamos.prestar(reserva.libro, reserva.solicitante)) {
+
+            System.out.println("\n--- RESERVA ATENDIDA ---");
+            System.out.println("Solicitante: " + reserva.solicitante);
+            System.out.println("Libro: " + reserva.libro.titulo);
+            System.out.println("Codigo: " + reserva.libro.codigo);
+
+            // Retirar la reserva de la cola.
+            reservas[frente] = null;
+            frente = (frente + 1) % reservas.length;
+            cantidad--;
+
+        } else {
+
+            System.out.println(
+                "No se pudo realizar el prestamo. "
+                + "La reserva sigue pendiente."
+            );
+        }
     }
 
     // Consultar la primera reserva: O(1)
     public void consultarPrimeraReserva() {
+
         if (estaVacia()) {
             System.out.println("No hay reservas pendientes.");
             return;
@@ -83,6 +118,7 @@ public class ColaReservas {
         System.out.println("Primera reserva:");
         System.out.println("Solicitante: " + reserva.solicitante);
         System.out.println("Libro: " + reserva.libro.titulo);
+        System.out.println("Codigo: " + reserva.libro.codigo);
     }
 
     // Verificar si la cola esta vacia: O(1)
@@ -92,6 +128,7 @@ public class ColaReservas {
 
     // Mostrar todas las reservas: O(n)
     public void mostrarReservas() {
+
         System.out.println("\n--- COLA DE RESERVAS ---");
 
         if (estaVacia()) {
@@ -100,6 +137,7 @@ public class ColaReservas {
         }
 
         for (int i = 0; i < cantidad; i++) {
+
             int posicion = (frente + i) % reservas.length;
             Reserva reserva = reservas[posicion];
 
