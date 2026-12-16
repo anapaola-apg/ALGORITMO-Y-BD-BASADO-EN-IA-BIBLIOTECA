@@ -2,23 +2,27 @@
 
 ## 3.1. Tipo de lista enlazada elegida y justificación
 
-En el sistema de la biblioteca, los préstamos activos cambian todo el tiempo: aumentan cuando un lector se lleva un libro y disminuyen cuando lo devuelve. No se sabe de antemano cuántos préstamos habrá en un momento dado. Por eso se usa una lista enlazada para los libros prestados, y el catálogo, que sí tiene un tamaño conocido, se mantiene en el vector de la Actividad 2.
+En el sistema de gestión de biblioteca, los préstamos activos cambian constantemente: aumentan cuando un lector solicita un libro y disminuyen cuando lo devuelve. Como no se conoce de antemano la cantidad de préstamos que tendrá el sistema, se utiliza una lista enlazada para almacenar los libros prestados. El catálogo general, en cambio, se mantiene en el vector implementado en la Actividad 2.
 
-Un vector no es adecuado para este caso, porque tiene un tamaño fijo y, al devolver un libro que está en el medio, habría que desplazar todos los elementos siguientes para tapar el hueco. En una lista enlazada la cantidad de nodos crece y se reduce según se necesite, y eliminar un préstamo solo consiste en cambiar un enlace.
+Un vector no resulta adecuado para administrar los préstamos activos, porque tiene un tamaño definido y, al eliminar un elemento ubicado en medio, sería necesario desplazar los elementos siguientes. Una lista enlazada permite agregar y eliminar nodos según las necesidades del sistema, sin realizar esos desplazamientos.
 
 **Tipo elegido: lista enlazada simple.**
 
-| Tipo | ¿Se usa? | Motivo |
-|---|---|---|
-| Simple | Sí | Solo se recorre de principio a fin y, para eliminar, basta recordar el nodo anterior mientras se recorre. |
-| Doble | No | Permite recorrer hacia atrás, pero no es necesario. Retroceder lo resuelve la pila del historial (Actividad 4) y cada nodo gastaría un enlace adicional. |
-| Circular | No | Sirve para procesos que se repiten en ciclo; los préstamos tienen un inicio y un final. |
+| Tipo     | ¿Se usa? | Motivo                                                                                                                                          |
+| -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Simple   | Sí       | Permite recorrer los préstamos desde el primer nodo hasta el último. Para eliminar un nodo, basta con conservar la referencia al nodo anterior. |
+| Doble    | No       | Permite recorrer la lista en ambos sentidos, pero el sistema no necesita esa operación. Además, cada nodo requeriría un enlace adicional.       |
+| Circular | No       | Está orientada a recorridos repetitivos o cíclicos, mientras que los préstamos tienen un inicio y un final.                                     |
 
-Además, la lista guarda una referencia al último nodo (`cola`), lo que permite insertar un préstamo al final de forma inmediata. Las reservas y la lista de espera se atienden por orden de llegada, por lo que se resuelven con la cola de la Actividad 4.
+La lista también mantiene una referencia al último nodo (`cola`), lo que permite insertar nuevos préstamos al final en tiempo constante, O(1).
 
-La lista no copia los libros: guarda los mismos objetos `Libro` del `CatalogoVector`. Así, al prestar o devolver, cambia el campo `disponible` del libro del catálogo.
+Es necesario diferenciar esta estructura de la cola de reservas: la lista enlazada de esta actividad registra los libros que ya fueron prestados y quién los tiene; las reservas se gestionan por orden de llegada mediante la cola FIFO desarrollada en la Actividad 4.
 
-```
+La lista no crea copias de los libros. Almacena referencias a los mismos objetos `Libro` del `CatalogoVector`. De esta manera, cuando se registra un préstamo o una devolución, se actualiza directamente el atributo `disponible` del libro correspondiente en el catálogo.
+
+**Representación de la lista enlazada simple:**
+
+```text
 cabeza → [L001 | Luissani] → [L006 | Carlos] → [L003 | Luissani] → null
                                                       ↑
                                                     cola
@@ -26,15 +30,20 @@ cabeza → [L001 | Luissani] → [L006 | Carlos] → [L003 | Luissani] → null
 
 ## 3.2. Operaciones implementadas
 
-Se crearon dos clases en el paquete `sistemagestionbiblioteca`: `NodoPrestamo` (un nodo de la lista) y `ListaPrestamos` (la lista completa). Se implementaron las cuatro operaciones: inserción, recorrido, búsqueda y eliminación.
+Para implementar esta estructura se crearon dos clases dentro del paquete `sistemagestionbiblioteca`: `NodoPrestamo`, que representa cada nodo de la lista, y `ListaPrestamos`, que administra los préstamos activos.
+
+Se desarrollaron las operaciones de inserción, recorrido, búsqueda y eliminación. También se incorporó un método para contar los préstamos registrados a nombre de un usuario.
 
 ### Clase NodoPrestamo
 
+Cada nodo almacena una referencia al objeto `Libro`, el nombre del usuario que tiene el libro y un enlace al siguiente nodo.
+
 ```java
 public class NodoPrestamo {
-    Libro libro;            // se reutiliza la clase Libro comun
-    String usuario;         // quien tiene el libro
-    NodoPrestamo siguiente; // enlace al siguiente nodo
+
+    Libro libro;
+    String usuario;
+    NodoPrestamo siguiente;
 
     public NodoPrestamo(Libro libro, String usuario) {
         this.libro = libro;
@@ -46,15 +55,21 @@ public class NodoPrestamo {
 
 ### Atributos de ListaPrestamos
 
+La clase `ListaPrestamos` utiliza tres atributos para administrar la estructura:
+
 ```java
-NodoPrestamo cabeza;  // primer nodo
-NodoPrestamo cola;    // ultimo nodo (insertar al final en O(1))
-int tamano;           // cantidad de prestamos activos
+NodoPrestamo cabeza;  // Primer nodo de la lista
+NodoPrestamo cola;    // Último nodo de la lista
+int tamano;           // Cantidad de préstamos activos
 ```
+
+La referencia `cabeza` permite iniciar el recorrido, mientras que `cola` facilita la inserción al final sin recorrer toda la lista. El atributo `tamano` mantiene el número de préstamos registrados.
 
 ### Inserción: registrar un préstamo
 
-Si el libro ya está prestado, no se agrega y el método devuelve `false`. Si está disponible, se crea un nodo, se enlaza al final de la lista y el libro pasa a no disponible.
+El método `prestar` verifica primero si el libro está disponible. Si ya se encuentra prestado, no permite registrar otro préstamo del mismo ejemplar y devuelve `false`.
+
+Si está disponible, crea un nuevo nodo y lo enlaza al final de la lista. Finalmente, actualiza el estado del libro a no disponible e incrementa el tamaño de la lista.
 
 ```java
 public boolean prestar(Libro libro, String usuario) {
@@ -62,7 +77,9 @@ public boolean prestar(Libro libro, String usuario) {
         System.out.println("El libro " + libro.codigo + " ya esta prestado");
         return false;
     }
+
     NodoPrestamo nuevo = new NodoPrestamo(libro, usuario);
+
     if (cabeza == null) {
         cabeza = nuevo;
         cola = nuevo;
@@ -70,6 +87,7 @@ public boolean prestar(Libro libro, String usuario) {
         cola.siguiente = nuevo;
         cola = nuevo;
     }
+
     libro.disponible = false;
     tamano++;
     return true;
@@ -78,19 +96,22 @@ public boolean prestar(Libro libro, String usuario) {
 
 ### Recorrido: mostrar los préstamos activos
 
-Se parte de la cabeza y se avanza nodo por nodo hasta llegar a `null`.
+El método `mostrar` comienza desde la cabeza y avanza mediante el atributo `siguiente` hasta llegar a `null`. Durante el recorrido muestra el código del libro, su título y el usuario responsable del préstamo.
 
 ```java
 public void mostrar() {
     System.out.println("Prestamos activos (" + tamano + "):");
+
     if (cabeza == null) {
         System.out.println("  (ninguno)");
         return;
     }
+
     NodoPrestamo actual = cabeza;
+
     while (actual != null) {
-        System.out.println("  " + actual.libro.codigo + " | " + actual.libro.titulo
-                + " -> " + actual.usuario);
+        System.out.println("  " + actual.libro.codigo + " | "
+                + actual.libro.titulo + " -> " + actual.usuario);
         actual = actual.siguiente;
     }
 }
@@ -98,44 +119,55 @@ public void mostrar() {
 
 ### Búsqueda: buscar un préstamo por código de libro
 
-Se recorre la lista hasta encontrar el código; si no existe, devuelve `null`.
+El método `buscar` recorre la lista y compara el código solicitado con el código almacenado en cada nodo. Si encuentra una coincidencia, devuelve el nodo correspondiente. Si termina el recorrido sin encontrarlo, devuelve `null`.
 
 ```java
 public NodoPrestamo buscar(String codigo) {
     NodoPrestamo actual = cabeza;
+
     while (actual != null) {
         if (actual.libro.codigo.equals(codigo)) {
             return actual;
         }
         actual = actual.siguiente;
     }
+
     return null;
 }
 ```
 
 ### Eliminación: devolver un libro
 
-Se busca el nodo recordando el anterior. Luego se enlaza el anterior con el siguiente para saltar el nodo eliminado, se actualiza la cola si era el último y el libro vuelve a estar disponible.
+El método `devolver` busca el préstamo mediante el código del libro y conserva una referencia al nodo anterior.
+
+Cuando encuentra el registro, modifica los enlaces para retirar el nodo de la lista. Si se elimina el primer nodo, actualiza `cabeza`; si se elimina el último, actualiza `cola`. Finalmente, cambia el estado del libro a disponible y disminuye el tamaño de la lista.
+
+Si el código no existe en los préstamos activos, el método devuelve `false`.
 
 ```java
 public boolean devolver(String codigo) {
     NodoPrestamo anterior = null;
     NodoPrestamo actual = cabeza;
+
     while (actual != null && !actual.libro.codigo.equals(codigo)) {
         anterior = actual;
         actual = actual.siguiente;
     }
+
     if (actual == null) {
-        return false; // no estaba prestado
+        return false;
     }
+
     if (anterior == null) {
-        cabeza = actual.siguiente;             // eliminar el primero
+        cabeza = actual.siguiente;
     } else {
-        anterior.siguiente = actual.siguiente; // saltar el nodo
+        anterior.siguiente = actual.siguiente;
     }
+
     if (actual == cola) {
-        cola = anterior;                       // actualizar el ultimo
+        cola = anterior;
     }
+
     actual.libro.disponible = true;
     tamano--;
     return true;
@@ -144,21 +176,27 @@ public boolean devolver(String codigo) {
 
 ### Conteo: préstamos de un usuario
 
+El método `contarPorUsuario` recorre todos los nodos y compara el nombre del usuario con el registrado en cada préstamo. Cada coincidencia incrementa el contador, que finalmente devuelve la cantidad de libros prestados a esa persona.
+
 ```java
 public int contarPorUsuario(String usuario) {
     int contador = 0;
     NodoPrestamo actual = cabeza;
+
     while (actual != null) {
         if (actual.usuario.equals(usuario)) {
             contador++;
         }
         actual = actual.siguiente;
     }
+
     return contador;
 }
 ```
 
 ### Prueba en el programa principal
+
+Para comprobar el funcionamiento de la lista se registran tres préstamos utilizando libros del catálogo. Luego se muestra la lista, se cuenta la cantidad de préstamos de Luissani, se intenta prestar nuevamente el libro L006 y, finalmente, se registra su devolución.
 
 ```java
 ListaPrestamos prestamos = new ListaPrestamos();
@@ -184,36 +222,35 @@ prestamos.mostrar();
 
 ## 3.3. Eficiencia y evidencias
 
-| Operación | Método | Costo | Motivo |
-|---|---|---|---|
-| Inserción | `prestar` | O(1) | Se enlaza al final usando la referencia a la cola. |
-| Recorrido | `mostrar` | O(n) | Visita cada nodo una vez. |
-| Búsqueda | `buscar` | O(n) | En el peor caso recorre toda la lista. |
-| Conteo | `contarPorUsuario` | O(n) | Recorre toda la lista. |
-| Eliminación | `devolver` | O(n) | Busca el nodo (O(n)); desenlazarlo es O(1). |
+| Operación   | Método             | Costo | Motivo                                                        |
+| ----------- | ------------------ | ----- | ------------------------------------------------------------- |
+| Inserción   | `prestar`          | O(1)  | Inserta al final utilizando la referencia `cola`.             |
+| Recorrido   | `mostrar`          | O(n)  | Visita cada nodo de la lista.                                 |
+| Búsqueda    | `buscar`           | O(n)  | Puede recorrer todos los préstamos hasta encontrar el código. |
+| Conteo      | `contarPorUsuario` | O(n)  | Recorre la lista para contar las coincidencias.               |
+| Eliminación | `devolver`         | O(n)  | Busca el nodo que se eliminará; el cambio de enlaces es O(1). |
 
-Insertar es inmediato porque se conoce el último nodo. Buscar y eliminar dependen de la cantidad de préstamos activos (n), ya que en el peor caso se recorre toda la lista. Para el tamaño de la biblioteca de ejemplo, esto es más que suficiente.
+La inserción tiene un costo constante porque la lista conserva una referencia al último nodo. En cambio, la búsqueda, el recorrido, el conteo y la localización del nodo que se eliminará dependen de la cantidad de préstamos activos.
 
 **Captura de ejecución**
 
-<p align="center">
-  <img src="../evidencias/actividad3.png" alt="Salida en consola de la lista enlazada de préstamos" width="500">
-</p>
+\<p align="center">   \<img src="../evidencias/actividad3.png" alt="Salida en consola de la lista enlazada de préstamos" width="500"> \</p>
 
-<p align="center"><em>Figura 3.1. Salida en consola de la lista enlazada de préstamos.</em></p>
+\<p align="center">\<em>Figura 3.1. Salida en consola de la lista enlazada de préstamos.\</em>\</p>
 
 [Abrir captura en tamaño completo](../evidencias/actividad3.png)
 
-Lo que muestra la captura:
+La captura permite comprobar las siguientes operaciones:
 
-- **Paso 1 (inserción y recorrido):** se registran tres préstamos y se recorre la lista. Luissani tiene dos libros (búsqueda y conteo).
-- **Paso 2:** se respeta la restricción de que un libro prestado no se puede volver a prestar hasta que se devuelva; el intento de Milthom es rechazado.
-- **Paso 3 (eliminación):** se elimina L006 de la lista y quedan dos préstamos activos.
+- **Paso 1 (inserción y recorrido):** se registran tres préstamos y se muestra el contenido de la lista. También se comprueba que Luissani tiene dos libros prestados.
+- **Paso 2 (validación):** se intenta registrar nuevamente el libro L006 a nombre de Milthom. El sistema rechaza la operación porque el ejemplar ya está prestado.
+- **Paso 3 (eliminación):** se devuelve el libro L006. El nodo correspondiente se elimina de la lista y quedan dos préstamos activos.
 
 ## 3.4. Conclusión de la actividad
 
-La lista enlazada simple resultó adecuada para gestionar los préstamos de la biblioteca, porque su cantidad cambia constantemente y no puede definirse de antemano. Frente al vector, permite insertar y eliminar sin desplazar elementos, y su costo de inserción es constante gracias a la referencia al último nodo.
+La lista enlazada simple permitió gestionar los préstamos activos de la biblioteca de acuerdo con las operaciones del sistema. Su estructura dinámica facilita registrar nuevos préstamos y retirar los que ya fueron devueltos, sin necesidad de desplazar elementos como ocurriría en un vector.
 
-Se eligió la versión simple porque el sistema solo necesita recorrer hacia adelante; el retroceso se resuelve con la pila de la Actividad 4. Además, la lista trabaja con los mismos objetos `Libro` del catálogo, por lo que cada préstamo o devolución actualiza su disponibilidad y queda integrada con el resto del sistema.
+Se eligió la lista simple porque los préstamos se recorren desde el primer nodo hasta el último y no se requiere desplazamiento en ambos sentidos. La referencia al último nodo permite insertar nuevos préstamos en O(1), mientras que la búsqueda y la eliminación requieren recorrer la lista.
 
-Los métodos `prestar` y `devolver` devuelven `true` o `false`, lo que permite al programa principal decidir qué hacer después, por ejemplo registrar la acción en el historial o atender la cola de reservas.
+Finalmente, al trabajar con los mismos objetos `Libro` del catálogo, cada préstamo y devolución actualiza su disponibilidad. Esto permite mantener sincronizada la información del catálogo con los préstamos activos y facilita la integración con el historial de acciones y la cola de reservas desarrollados en la Actividad 4.
+
