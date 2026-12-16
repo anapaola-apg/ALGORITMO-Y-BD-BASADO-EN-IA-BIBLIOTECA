@@ -73,7 +73,7 @@ public class GrafoBiblioteca {
 
     public int agregarZona(String nombreZona, double x, double y) {
         if (numVertices >= maxVertices) {
-            System.out.println("Capacidad máxima de zonas alcanzada.");
+            System.out.println("Capacidad maxima de zonas alcanzada.");
             return -1;
         }
         zonas[numVertices] = nombreZona;
@@ -121,7 +121,7 @@ public class GrafoBiblioteca {
     public void mostrarRutaParaLibro(String codigoLibro, String tituloLibro, String seccion, int estante) {
         System.out.println("\n=== RUTA HACIA EL LIBRO ===");
         System.out.println("Libro: [" + codigoLibro + "] " + tituloLibro);
-        System.out.println("Ubicación: " + seccion + " (estante " + estante + ")");
+        System.out.println("Ubicacion: " + seccion + " (estante " + estante + ")");
         buscarRutaAEstrella("Recepcion", seccion);
     }
 
@@ -187,7 +187,7 @@ public class GrafoBiblioteca {
             }
         }
 
-        System.out.println("\n=== BÚSQUEDA BFS (" + zonas[inicio] + " -> " + zonas[fin] + ") ===");
+        System.out.println("\n=== BUSQUEDA BFS (" + zonas[inicio] + " -> " + zonas[fin] + ") ===");
         if (!visitado[fin]) {
             System.out.println("No existe ruta disponible entre estas zonas.");
             return;
@@ -241,7 +241,7 @@ public class GrafoBiblioteca {
             }
 
             if (actual == -1) {
-                System.out.println("\n=== BÚSQUEDA A* (" + zonas[inicio] + " -> " + zonas[fin] + ") ===");
+                System.out.println("\n=== BUSQUEDA A* (" + zonas[inicio] + " -> " + zonas[fin] + ") ===");
                 System.out.println("No existe ruta disponible entre estas zonas.");
                 return;
             }
@@ -255,8 +255,8 @@ public class GrafoBiblioteca {
                         tramos++;
                     }
                 }
-                System.out.println("\n=== BÚSQUEDA A* (" + zonas[inicio] + " -> " + zonas[fin] + ") ===");
-                System.out.println("Ruta óptima: " + String.join(" -> ", ruta));
+                System.out.println("\n=== BUSQUEDA A* (" + zonas[inicio] + " -> " + zonas[fin] + ") ===");
+                System.out.println("Ruta optima: " + String.join(" -> ", ruta));
                 System.out.println("Tramos: " + tramos + " | Distancia total: " + gScore[fin] + "m");
                 return;
             }

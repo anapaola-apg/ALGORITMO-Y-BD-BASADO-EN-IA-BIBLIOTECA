@@ -1,4 +1,3 @@
-
 package sistemagestionbiblioteca;
 
 public class SistemaGestionBiblioteca {
@@ -184,7 +183,7 @@ public class SistemaGestionBiblioteca {
         // Intentar atender la reserva mientras L001 sigue prestado.
         System.out.println("\nPrimera comprobacion de la cola:");
 
-        reservas.atenderReserva(prestamos);
+        reservas.atenderReserva(prestamos, historial);
 
         System.out.println("\nReservas pendientes:");
 
@@ -215,7 +214,7 @@ public class SistemaGestionBiblioteca {
         // Atender nuevamente la cola despues de la devolucion.
         System.out.println("\nSegunda comprobacion de la cola:");
 
-        reservas.atenderReserva(prestamos);
+        reservas.atenderReserva(prestamos, historial);
 
         System.out.println("\nReservas que siguen pendientes:");
 
@@ -253,4 +252,84 @@ public class SistemaGestionBiblioteca {
 
         OrdenamientoRecursivo.mostrarCatalogo(catalogo);
 
-    
+        // ACTIVIDAD 6: GRAFOS Y BUSQUEDA (A*)
+        System.out.println("\n===== ACTIVIDAD 6: GRAFO Y RUTA AL LIBRO =====");
+        GrafoBiblioteca grafo = GrafoBiblioteca.crearGrafoBibliotecaPorDefecto();
+        grafo.mostrarMapaConexiones();
+
+        if (resultado != null) {
+            String nombreSeccion = obtenerNombreSeccion(resultado.seccion);
+            grafo.mostrarRutaParaLibro(
+                    resultado.codigo,
+                    resultado.titulo,
+                    nombreSeccion,
+                    resultado.estante
+            );
+        }
+
+        grafo.recorrerDFS("Recepcion");
+        grafo.buscarRutaMasCortaBFS("Recepcion", "Tecnologia");
+
+        // ACTIVIDAD 7: ARBOL DE DECISION BASADO EN IA BASICA
+        System.out.println("\n===== ACTIVIDAD 7: ARBOL DE DECISION (IA BASICA) =====");
+        ArbolRecomendacion arbol = new ArbolRecomendacion();
+        arbol.mostrarEstructuraArbol();
+
+        arbol.evaluarYRecomendar(catalogo, "Tecnologia", "Inteligencia", true, grafo);
+        arbol.evaluarYRecomendar(catalogo, "Literatura", "Novela", true, grafo);
+        arbol.listarRecomendacionesPorCategoria(catalogo, "Tecnologia");
+
+        // ACTIVIDAD 8: INTEGRACION FINAL DEL SISTEMA
+        System.out.println("\n===== ACTIVIDAD 8: INTEGRACION FINAL DEL SISTEMA =====");
+        System.out.println("Secuencia: Milthom espera 'Breve historia del tiempo'.");
+
+        System.out.println("\nPASO 1: Buscar el libro (recursividad)");
+        Libro esperado = OrdenamientoRecursivo.buscarPorCodigo(catalogo, "L003");
+        esperado.mostrar();
+
+        System.out.println("\nPASO 2: Mientras espera, se le recomienda otro (arbol y grafo)");
+        Libro sugerido = arbol.evaluarYRecomendar(
+                catalogo, "Ciencias", "Ciencias", true, grafo);
+
+        System.out.println("\nPASO 3: Se presta el libro recomendado (lista y pila)");
+        if (sugerido != null && prestamos.prestar(sugerido, "Milthom")) {
+            historial.registrarPrestamo(sugerido, "Milthom");
+        }
+
+        System.out.println("\nPASO 4: Luissani devuelve el libro esperado (lista y pila)");
+        if (prestamos.devolver("L003")) {
+            historial.registrarDevolucion(esperado, "Luissani");
+        }
+
+        System.out.println("\nPASO 5: Se atiende la reserva de Milthom (cola)");
+        reservas.atenderReserva(prestamos, historial);
+
+        System.out.println("\nPASO 6: Ruta para recoger su libro (grafo)");
+        grafo.mostrarRutaParaLibro(esperado.codigo, esperado.titulo,
+                obtenerNombreSeccion(esperado.seccion), esperado.estante);
+
+        System.out.println("\nPASO 7: Estado final (historial acumulado del sistema)");
+        prestamos.mostrar();
+        historial.mostrarHistorial();
+        reservas.mostrarReservas();
+    }
+
+    private static String obtenerNombreSeccion(Object seccion) {
+        if (seccion == null) {
+            return "Tecnologia";
+        }
+        String valor = String.valueOf(seccion).trim();
+        switch (valor) {
+            case "0":
+                return "Ciencias";
+            case "1":
+                return "Literatura";
+            case "2":
+                return "Historia";
+            case "3":
+                return "Tecnologia";
+            default:
+                return valor;
+        }
+    }
+}

@@ -39,18 +39,18 @@ public class ArbolRecomendacion {
     }
 
     private void construirArbolDecision() {
-        raiz = new NodoDecision("N1-RAIZ", "¿El usuario busca un area Tecnica o Cientifica?");
+        raiz = new NodoDecision("N1-RAIZ", "El usuario busca un area Tecnica o Cientifica?");
 
-        NodoDecision n2Tecnico = new NodoDecision("N2-IZQ", "¿Su interes es Programacion, Algoritmos o IA?");
-        NodoDecision n2Humanidades = new NodoDecision("N2-DER", "¿Su interes es Literatura Narrativa?");
+        NodoDecision n2Tecnico = new NodoDecision("N2-IZQ", "Su interes es Programacion, Algoritmos o IA?");
+        NodoDecision n2Humanidades = new NodoDecision("N2-DER", "Su interes es Literatura Narrativa?");
 
         raiz.izquierda = n2Tecnico;
         raiz.derecha = n2Humanidades;
 
-        NodoDecision n3Tec = new NodoDecision("N3-TEC", "¿Requiere disponibilidad inmediata en sala?");
-        NodoDecision n3Cie = new NodoDecision("N3-CIE", "¿Requiere disponibilidad inmediata en sala?");
-        NodoDecision n3Lit = new NodoDecision("N3-LIT", "¿Requiere disponibilidad inmediata en sala?");
-        NodoDecision n3His = new NodoDecision("N3-HIS", "¿Requiere disponibilidad inmediata en sala?");
+        NodoDecision n3Tec = new NodoDecision("N3-TEC", "Requiere disponibilidad inmediata en sala?");
+        NodoDecision n3Cie = new NodoDecision("N3-CIE", "Requiere disponibilidad inmediata en sala?");
+        NodoDecision n3Lit = new NodoDecision("N3-LIT", "Requiere disponibilidad inmediata en sala?");
+        NodoDecision n3His = new NodoDecision("N3-HIS", "Requiere disponibilidad inmediata en sala?");
 
         n2Tecnico.izquierda = n3Tec;
         n2Tecnico.derecha = n3Cie;
@@ -126,7 +126,7 @@ public class ArbolRecomendacion {
                 || areaNorm.contains("comput")
                 || temaNorm.contains("java")
                 || temaNorm.contains("alg")
-                || temaNorm.contains("ia")
+                || tienePalabra(temaNorm, "ia")
                 || temaNorm.contains("inteligencia")
                 || temaNorm.contains("tiempo")
                 || temaNorm.contains("especies");
@@ -141,7 +141,7 @@ public class ArbolRecomendacion {
             ramaIzquierdaNivel2 = areaNorm.contains("tec")
                     || temaNorm.contains("java")
                     || temaNorm.contains("alg")
-                    || temaNorm.contains("ia")
+                    || tienePalabra(temaNorm, "ia")
                     || temaNorm.contains("estruct")
                     || temaNorm.contains("program");
         } else {
@@ -274,6 +274,16 @@ public class ArbolRecomendacion {
             default:
                 return "Recepcion";
         }
+    }
+
+    // Coincide solo con la palabra completa: "ia" ya no coincide con "historia".
+    private boolean tienePalabra(String texto, String palabra) {
+        for (String parte : texto.split(" ")) {
+            if (parte.equals(palabra)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private String normalizar(String texto) {

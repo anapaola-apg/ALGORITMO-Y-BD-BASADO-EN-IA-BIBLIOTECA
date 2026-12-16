@@ -54,7 +54,7 @@ public class ColaReservas {
     }
 
     // Atender la primera reserva solo si el libro esta disponible.
-    public void atenderReserva(ListaPrestamos prestamos) {
+    public void atenderReserva(ListaPrestamos prestamos, HistorialPila historial) {
 
         if (estaVacia()) {
             System.out.println("No hay reservas pendientes.");
@@ -85,6 +85,9 @@ public class ColaReservas {
 
         // Si esta disponible, registrar el prestamo.
         if (prestamos.prestar(reserva.libro, reserva.solicitante)) {
+
+            // Guardar el prestamo en la pila para poder deshacerlo.
+            historial.registrarPrestamo(reserva.libro, reserva.solicitante);
 
             System.out.println("\n--- RESERVA ATENDIDA ---");
             System.out.println("Solicitante: " + reserva.solicitante);
