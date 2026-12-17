@@ -234,9 +234,13 @@ La inserción tiene un costo constante porque la lista conserva una referencia a
 
 **Captura de ejecución**
 
-\<p align="center">   \<img src="../evidencias/actividad3.png" alt="Salida en consola de la lista enlazada de préstamos" width="500"> \</p>
+<p align="center">
+  <img src="../evidencias/actividad3.png" alt="Salida en consola de la lista enlazada de préstamos" width="500">
+</p>
 
-\<p align="center">\<em>Figura 3.1. Salida en consola de la lista enlazada de préstamos.\</em>\</p>
+<p align="center">
+  <em>Figura 3.1. Salida en consola de la lista enlazada de préstamos.</em>
+</p>
 
 [Abrir captura en tamaño completo](../evidencias/actividad3.png)
 

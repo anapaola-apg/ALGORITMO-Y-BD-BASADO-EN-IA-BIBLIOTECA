@@ -10,22 +10,28 @@ Se creó la clase `HistorialPila.java`, que permite registrar las operaciones re
 **Operaciones implementadas:**
 
 - **Push (Apilar):** registra una nueva operación en el historial.
-- **Pop (Desapilar):** elimina la última operación al deshacerla.
+- **Pop (Desapilar):** retira la última operación registrada al ejecutar la acción de deshacer.
 - **Peek (Consultar cima):** muestra la última operación registrada.
 - **Mostrar historial:** permite visualizar las operaciones almacenadas.
+
+La función de deshacer permite revertir la última operación. Durante la ejecución del sistema, se deshizo una devolución y el libro volvió a aparecer en la lista de préstamos activos.
 
 ## 4.2. Implementación de la cola (FIFO)
 
 Se implementó una cola para administrar las reservas de libros utilizando el principio FIFO (First In, First Out), que significa que el primer usuario que registra una reserva será el primero en ser atendido.
 
-Se creó la clase `ColaReservas.java`, utilizando un arreglo circular para administrar las reservas y aprovechar mejor el espacio disponible.
+Se creó la clase `ColaReservas.java`, que utiliza un arreglo de reservas y controla su funcionamiento mediante las variables `frente`, `fin` y `cantidad`.
 
 **Operaciones implementadas:**
 
-- **Encolar:** registra una nueva reserva.
-- **Desencolar:** atiende y elimina la primera reserva.
+- **Encolar:** registra una nueva reserva al final de la cola.
+- **Desencolar:** atiende y retira la primera reserva.
 - **Consultar frente:** muestra la primera reserva pendiente.
-- **Mostrar reservas:** visualiza las reservas registradas.
+- **Mostrar reservas:** permite visualizar las reservas registradas.
+
+La atención de las reservas depende de la disponibilidad del libro. Si el libro solicitado todavía está prestado, la reserva permanece pendiente. Cuando se registra su devolución, el sistema vuelve a intentar atender la primera reserva de la cola.
+
+Durante la ejecución, se registraron las reservas de Ana para el libro L001 y de Milthom para el libro L003. La reserva de Ana permaneció pendiente mientras el libro estaba prestado. Después de su devolución, Ana fue atendida y la reserva de Milthom continuó en la cola.
 
 ## 4.3. Justificación de las estructuras
 
@@ -33,32 +39,27 @@ Se eligió una pila para el historial de operaciones porque permite consultar y 
 
 Se eligió una cola para las reservas porque permite atender a los usuarios respetando el orden de llegada. Una pila no sería adecuada porque daría prioridad al último usuario que realizó una reserva.
 
-Por lo tanto, ambas estructuras cumplen funciones diferentes y necesarias dentro del sistema de biblioteca.
+Por lo tanto, ambas estructuras cumplen funciones diferentes dentro del sistema de biblioteca: la pila administra el historial de operaciones y la cola organiza la atención de las reservas.
 
 ## 4.4. Eficiencia y evidencias
 
-| Operación | Estructura | Complejidad |
+| **Operación** | **Estructura** | **Complejidad** |
 |---|---|---|
 | Registrar operación | Pila | O(1) |
 | Consultar última operación | Pila | O(1) |
 | Deshacer operación | Pila | O(1) |
-| Registrar reserva | Cola circular | O(1) |
+| Registrar reserva | Cola | O(1) |
 | Consultar primera reserva | Cola | O(1) |
 | Atender reserva | Cola | O(1) |
 
-Las operaciones principales se realizan en tiempo constante porque se trabaja directamente con la cima de la pila o el frente de la cola.
+La cola utiliza un arreglo y mantiene referencias mediante las variables `frente` y `fin`, lo que permite realizar las operaciones de inserción, consulta y retiro en tiempo constante. La atención también verifica la disponibilidad del libro.
 
-**Evidencias de ejecución:**
+**Evidencia de ejecución:**
 
-- Captura del historial de préstamos y devoluciones.
-- Captura de la consulta de la última operación y de la acción de deshacer.
-- Captura del registro y atención de las reservas respetando el orden de llegada.
+La captura muestra el código de `ColaReservas.java` y su ejecución en NetBeans. Se observa el registro de las reservas, la consulta de la primera reserva, la permanencia de Ana en la cola mientras L001 está prestado y su posterior atención después de la devolución.
 
 ## 4.5. Conclusión de la actividad
 
-La implementación de la pila y la cola permitió organizar mejor las operaciones del sistema de biblioteca. La pila facilita el control del historial y la posibilidad de deshacer acciones recientes, mientras que la cola permite administrar las reservas respetando el orden de llegada de los usuarios.
+La implementación de la pila y la cola permitió organizar las operaciones del sistema de biblioteca. La pila facilita el control del historial y permite deshacer operaciones recientes, mientras que la cola administra las reservas respetando el orden de llegada de los usuarios.
 
-Esta actividad permitió reforzar los conocimientos sobre estructuras de datos lineales y comprender la importancia de elegir la estructura adecuada según las necesidades del problema.
-
----
-
+Ambas estructuras cumplen funciones específicas dentro del sistema y permiten gestionar el historial de operaciones y la atención de las reservas.
