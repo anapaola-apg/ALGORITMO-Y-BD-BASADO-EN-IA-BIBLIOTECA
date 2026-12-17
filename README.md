@@ -5,7 +5,8 @@
 **Evaluación:** Evaluación Integral Final (EI)  
 **Equipo:** Equipo 6  
 **Docente:** Espinoza Bravo, Wilder Julio  
-**Repositorio:** ALGORITMO-Y-BD-BASADO-EN-IA-BIBLIOTECA
+**Repositorio:** ALGORITMO-Y-BD-BASADO-EN-IA-BIBLIOTECA  
+**Video de exposición:** [Ver video en YouTube](https://www.youtube.com/watch?v=8389S2a5FqU)
 
 ---
 
@@ -14,10 +15,10 @@
 | Integrante | Responsabilidad principal | Aporte realizado |
 |---|---|---|
 | Luisanni Andreina Oviedo Woscichowski | Actividades 1 y 2 – Planteamiento y estructuras estáticas | Desarrolló el planteamiento del problema y el modelado inicial, así como la implementación del vector para el catálogo de libros y la matriz para la distribución de secciones y estantes. |
-| Geraldine Ana Paola Gomez Atanacio | Actividad 3 – Listas enlazadas | Desarrolló las listas enlazadas para gestionar libros prestados, reservas y listas de espera. |
-| Carlos César Jiménez Jáuregui | Actividades 4 y 5 – Pilas, colas y recursividad | Desarrolló la pila para el historial de operaciones, la cola para la atención de reservas y los algoritmos recursivos de búsqueda y ordenamiento del catálogo. |
-| Luis Cristofer Siñani Yauri | Actividad 6 – Grafos y búsqueda | Desarrolló el grafo que representa el mapa de pasillos de la biblioteca y el algoritmo de búsqueda de rutas hasta la ubicación de un libro. |
-| Milthom Wilbert Florez Somcco | Actividades 7 y 8 – Árbol de decisión e integración | Desarrolló el árbol de decisión para recomendar libros y se encargó de la integración final de las funcionalidades del sistema. |
+| Geraldine Ana Paola Gómez Atanacio | Actividad 3 – Listas enlazadas | Desarrolló la lista enlazada simple que gestiona los préstamos activos: inserción, recorrido, búsqueda, conteo y eliminación. |
+| Carlos César Jiménez Jáuregui | Actividades 4 y 5 – Pilas, colas y recursividad | Desarrolló la pila para el historial de operaciones, la cola circular para la atención de reservas y los algoritmos recursivos de búsqueda y ordenamiento del catálogo. |
+| Luis Cristofer Siñani Yauri | Actividad 6 – Grafos y búsqueda | Desarrolló el grafo que representa el mapa de la biblioteca y los algoritmos A\*, DFS y BFS para recorrerlo y calcular la ruta hasta la ubicación de un libro. |
+| Milthom Wilbert Florez Soncco | Actividades 7 y 8 – Árbol de decisión e integración | Desarrolló el árbol de decisión para recomendar libros y se encargó de la integración final de las funcionalidades del sistema. |
 
 ## 2. Descripción y objetivo del proyecto
 
@@ -27,7 +28,7 @@ Una biblioteca necesita gestionar su catálogo de libros, controlar los préstam
 
 Cuando el catálogo aumenta, realizar estas operaciones manualmente puede generar demoras en las búsquedas, dificultades para controlar las reservas y problemas para identificar la ubicación de los libros.
 
-Para atender estas necesidades, se propone desarrollar un sistema de gestión y localización de libros que integre diferentes estructuras de datos y algoritmos para organizar la información, administrar las operaciones y facilitar la búsqueda de ejemplares.
+Para atender estas necesidades, se desarrolló un sistema de gestión y localización de libros que integra diferentes estructuras de datos y algoritmos para organizar la información, administrar las operaciones y facilitar la búsqueda de ejemplares.
 
 ### 2.2. Objetivo general
 
@@ -35,136 +36,204 @@ Desarrollar un sistema de gestión y localización de libros para una biblioteca
 
 ### 2.3. Solución propuesta
 
-El sistema permitirá registrar y consultar libros, gestionar préstamos y reservas, conservar un historial de operaciones, localizar ejemplares mediante un mapa de pasillos y generar recomendaciones según categorías y preferencias.
+El sistema permite registrar y consultar libros, gestionar préstamos y reservas, conservar un historial de operaciones con opción de deshacer, localizar ejemplares mediante un mapa de la biblioteca y generar recomendaciones según el área, el tema y la disponibilidad.
 
-Para desarrollar estas funcionalidades se utilizarán las estructuras de datos y los algoritmos estudiados durante el curso. Cada componente tendrá una función específica y se conectará con los demás para conformar una solución integrada.
+Cada componente cumple una función específica y se conecta con los demás sobre un mismo catálogo de objetos `Libro`, de modo que la solución funciona como un sistema integrado y no como ejercicios aislados.
 
 ### 2.4. Estructuras de datos y algoritmos utilizados
 
-| Estructura o algoritmo | Aplicación en el sistema | Actividad |
-|---|---|---|
-| Vector | Almacenamiento y consulta del catálogo de libros. | 2 |
-| Matriz | Representación de las secciones y estantes de la biblioteca. | 2 |
-| Lista enlazada | Gestión dinámica de libros prestados, reservas y listas de espera. | 3 |
-| Pila (LIFO) | Registro del historial de operaciones. | 4 |
-| Cola (FIFO) | Atención de reservas según el orden de llegada. | 4 |
-| Recursividad | Búsqueda y ordenamiento recursivo del catálogo. | 5 |
-| Grafo | Representación de los pasillos y conexiones entre ubicaciones. | 6 |
-| Algoritmo de búsqueda | Determinación de rutas hasta la ubicación del libro mediante A*. | 6 |
-| Árbol de decisión | Recomendación de libros según categorías y preferencias. | 7 |
+| Estructura o algoritmo | Aplicación en el sistema | Clase | Actividad |
+|---|---|---|---|
+| Vector | Almacenamiento y consulta del catálogo de libros. | `CatalogoVector` | 2 |
+| Matriz | Distribución de libros por sección y estante. | `MapaEstantes` | 2 |
+| Lista enlazada simple | Gestión dinámica de los préstamos activos. | `ListaPrestamos`, `NodoPrestamo` | 3 |
+| Pila (LIFO) | Historial de operaciones y opción de deshacer. | `HistorialPila` | 4 |
+| Cola circular (FIFO) | Atención de reservas según el orden de llegada. | `ColaReservas` | 4 |
+| Recursividad | Búsqueda recursiva por código y ordenamiento Quick Sort por título. | `OrdenamientoRecursivo` | 5 |
+| Grafo (lista de adyacencia) | Mapa de la biblioteca con distancias en metros. | `GrafoBiblioteca` | 6 |
+| Algoritmos de búsqueda | A\* para la ruta más corta; DFS y BFS para explorar el mapa. | `GrafoBiblioteca` | 6 |
+| Árbol de decisión | Recomendación de libros según área, tema y disponibilidad (reglas explícitas, IA básica). | `ArbolRecomendacion` | 7 |
 
-## 3. Desarrollo de las actividades
+## 3. Estructura del repositorio
+
+```text
+ALGORITMO-Y-BD-BASADO-EN-IA-BIBLIOTECA
+├── SistemaGestionBiblioteca/        # Proyecto de NetBeans (código fuente)
+│   ├── nbproject/
+│   ├── src/sistemagestionbiblioteca/
+│   │   ├── SistemaGestionBiblioteca.java   # Clase principal (main)
+│   │   ├── Libro.java
+│   │   ├── CatalogoVector.java
+│   │   ├── MapaEstantes.java
+│   │   ├── NodoPrestamo.java
+│   │   ├── ListaPrestamos.java
+│   │   ├── HistorialPila.java
+│   │   ├── ColaReservas.java
+│   │   ├── OrdenamientoRecursivo.java
+│   │   ├── GrafoBiblioteca.java
+│   │   └── ArbolRecomendacion.java
+│   ├── build.xml
+│   └── manifest.mf
+├── documentacion/                   # Documentación técnica por actividad
+│   ├── actividad 1.md
+│   ├── actividad 2.md
+│   ├── actividad 3.md
+│   ├── actividad 4.md
+│   ├── actividad 5.md
+│   ├── actividad 6.md
+│   ├── actividad 7.md
+│   └── actividad 8.md
+├── evidencias/                      # Capturas de la ejecución
+│   ├── actividad2.png
+│   ├── actividad3.png
+│   ├── actividad4.png
+│   ├── actividad5.png
+│   ├── actividad6.PNG
+│   ├── actividad7.png.jpeg
+│   └── actividad8.png.jpeg
+├── .gitignore
+└── README.md
+```
+
+## 4. Desarrollo de las actividades
 
 ### Actividad 1. Planteamiento del problema y modelado inicial
 
 Se identifica la necesidad de gestionar el catálogo, los préstamos y las reservas de una biblioteca, además de facilitar la ubicación de los libros. Se definen los datos de entrada, los procesos principales, las restricciones y los resultados esperados del sistema.
 
-**Documentación complementaria:** [Ver Actividad 1](documentacion/actividad%201.md)
+**Documentación:** [Ver Actividad 1](documentacion/actividad%201.md)
 
 ### Actividad 2. Estructuras lineales estáticas
 
-Se implementa un vector para almacenar y consultar el catálogo de libros y una matriz para representar la distribución de las secciones y los estantes de la biblioteca.
+Se implementa un vector para almacenar y consultar el catálogo de libros (registrar, listar, buscar y contar por categoría) y una matriz de 4 secciones × 3 estantes para representar la distribución de los libros.
 
-**Documentación complementaria:** [Ver Actividad 2](documentacion/actividad%202.md)
+**Documentación:** [Ver Actividad 2](documentacion/actividad%202.md)
 
 ### Actividad 3. Estructuras lineales dinámicas
 
-Se implementan listas enlazadas para administrar los libros prestados, las reservas y las listas de espera, permitiendo insertar, recorrer, buscar y eliminar registros según las necesidades del sistema.
+Se implementa una lista enlazada simple para administrar los préstamos activos, con inserción, recorrido, búsqueda, conteo y eliminación. Se eligió lista simple porque solo se recorre hacia adelante y retroceder lo resuelve la pila de la Actividad 4.
 
-**Documentación complementaria:** [Ver Actividad 3](documentacion/actividad%203.md)
+**Documentación:** [Ver Actividad 3](documentacion/actividad%203.md)
 
 ### Actividad 4. Estructuras LIFO y FIFO
 
-Se incorpora una pila para conservar el historial de operaciones y una cola para gestionar la atención de reservas según el orden de llegada.
+Se incorpora una pila para conservar el historial de operaciones (con consulta de la cima y deshacer) y una cola circular para atender las reservas según el orden de llegada.
 
-**Documentación complementaria:** [Ver Actividad 4](documentacion/actividad%204.md)
+**Documentación:** [Ver Actividad 4](documentacion/actividad%204.md)
 
 ### Actividad 5. Recursividad y ordenamiento recursivo
 
-Se desarrollan operaciones recursivas vinculadas a la búsqueda y al ordenamiento del catálogo, identificando el caso base y las llamadas recursivas correspondientes.
+Se desarrollan una búsqueda recursiva por código y el ordenamiento Quick Sort por título, identificando el caso base y las llamadas recursivas.
 
-**Documentación complementaria:** [Ver Actividad 5](documentacion/actividad%205.md)
+**Documentación:** [Ver Actividad 5](documentacion/actividad%205.md)
 
 ### Actividad 6. Grafos y búsqueda
 
-Se representa la distribución de los pasillos de la biblioteca mediante un grafo, donde los nodos identifican ubicaciones y las aristas representan las conexiones entre ellas. Se aplica el algoritmo A* para encontrar una ruta hasta la ubicación del libro.
+Se representa el mapa de la biblioteca mediante un grafo no dirigido y ponderado (lista de adyacencia), donde los nodos son ubicaciones y las aristas son los caminos con su distancia. Se aplica A\* para calcular la ruta más corta hasta la sección del libro, y DFS y BFS para explorar el mapa.
 
-**Documentación complementaria:** [Ver Actividad 6](documentacion/actividad%206.md)
+**Documentación:** [Ver Actividad 6](documentacion/actividad%206.md)
 
 ### Actividad 7. Árbol o decisión basada en IA básica
 
-Se implementa un árbol de decisión que permite recomendar libros según categorías y preferencias definidas, proporcionando una alternativa de consulta para los usuarios de la biblioteca.
+Se implementa un árbol de decisión de reglas explícitas, con 8 hojas (H1–H8), que recomienda libros según el área, el tema y la disponibilidad. No hay aprendizaje automático: las reglas están definidas en el programa y la decisión se puede explicar siguiendo las ramas.
 
-**Documentación complementaria:** [Ver Actividad 7](documentacion/actividad%207.md)
+**Documentación:** [Ver Actividad 7](documentacion/actividad%207.md)
 
 ### Actividad 8. Integración final y sustentación
 
-Se integran las funcionalidades desarrolladas en las actividades anteriores para presentar un único sistema de gestión y localización de libros. Se comprueba la comunicación entre sus componentes y se preparan las evidencias y la sustentación técnica del proyecto.
+Se integran todas las funcionalidades sobre un único catálogo. La ejecución final sigue un caso completo: un usuario espera un libro prestado, el sistema lo busca, le recomienda otro, calcula la ruta, registra el préstamo, recibe la devolución y atiende la reserva desde la cola.
 
-**Documentación complementaria:** [Ver Actividad 8](documentacion/actividad%208.md)
+**Documentación:** [Ver Actividad 8](documentacion/actividad%208.md)
 
-## 4. Instalación y ejecución del proyecto
+## 5. Instalación y ejecución del proyecto
 
-### 4.1. Requisitos previos
+### 5.1. Requisitos previos
 
 - Apache NetBeans.
-- JDK compatible con la configuración del proyecto.
+- JDK compatible con la configuración del proyecto (se desarrolló con Apache NetBeans y JDK 25).
 - Git, para clonar el repositorio desde la terminal.
 
-### 4.2. Clonar el repositorio
+### 5.2. Clonar el repositorio
 
 Ejecutar el siguiente comando desde CMD en la carpeta donde se desea guardar el proyecto:
 
 ```bash
-git clone [ENLACE DEL REPOSITORIO]
+git clone https://github.com/anapaola-apg/ALGORITMO-Y-BD-BASADO-EN-IA-BIBLIOTECA.git
 ```
 
-### 4.3. Abrir el proyecto en NetBeans
+### 5.3. Abrir el proyecto en NetBeans
 
 1. Iniciar Apache NetBeans.
 2. Seleccionar **File > Open Project**.
-3. Ubicar y seleccionar la carpeta del proyecto descargado.
+3. Ubicar y seleccionar la carpeta `SistemaGestionBiblioteca` dentro del repositorio descargado.
 4. Esperar a que NetBeans reconozca la configuración del proyecto.
 
-### 4.4. Ejecutar el sistema
+### 5.4. Ejecutar el sistema
 
-1. Identificar la clase principal del proyecto.
-2. Ejecutar el sistema desde NetBeans.
-3. Comprobar las funcionalidades del catálogo, los préstamos, las reservas, la localización y las recomendaciones.
-4. Revisar los resultados y verificar el funcionamiento de las estructuras y algoritmos implementados.
+1. Verificar que la clase principal sea `sistemagestionbiblioteca.SistemaGestionBiblioteca`.
+2. Ejecutar el proyecto (**Run Project** o `F6`).
+3. Revisar la salida en la consola, donde se muestran en orden las pruebas de cada actividad: catálogo, matriz, préstamos, pila, cola, recursividad, grafo, árbol de decisión e integración final.
 
-**Clase principal:** [Completar con el nombre real de la clase principal].
+**Clase principal:** `sistemagestionbiblioteca.SistemaGestionBiblioteca`
 
-## 5. Evidencias del desarrollo
+## 6. Evidencias del desarrollo
 
-En esta sección se presentan las capturas de pantalla que permiten comprobar el desarrollo y funcionamiento de las actividades.
+Capturas de la ejecución de cada actividad, ubicadas en la carpeta [`evidencias`](evidencias/).
 
-| Actividad | Evidencia |
-|---|---|
-| Actividad 1 | [Ver evidencia](evidencias/actividad1.png) |
-| Actividad 2 | [Ver evidencia](evidencias/actividad2.png) |
-| Actividad 3 | [Ver evidencia](evidencias/actividad3.png) |
-| Actividad 4 | [Ver evidencia](evidencias/actividad4.png) |
-| Actividad 5 | [Ver evidencia](evidencias/actividad5.png) |
-| Actividad 6 | [Ver evidencia](evidencias/actividad6.png) |
-| Actividad 7 | [Ver evidencia](evidencias/actividad7.png) |
-| Actividad 8 | [Ver evidencia del sistema integrado](evidencias/actividad8.png) |
+| Actividad | Qué muestra | Evidencia |
+|---|---|---|
+| Actividad 1 | Planteamiento y modelado (sin ejecución; ver documentación) | [Ver documentación](documentacion/actividad%201.md) |
+| Actividad 2 | Vector (catálogo, búsqueda, conteo) y matriz (secciones y estantes) | [Ver evidencia](evidencias/actividad2.png) |
+| Actividad 3 | Lista enlazada: préstamos, rechazo de un libro prestado y devolución | [Ver evidencia](evidencias/actividad3.png) |
+| Actividad 4 | Cola de reservas atendida por orden de llegada (la ejecución de la pila está en el informe) | [Ver evidencia](evidencias/actividad4.png) |
+| Actividad 5 | Quick Sort, búsqueda recursiva y recorrido recursivo | [Ver evidencia](evidencias/actividad5.png) |
+| Actividad 6 | Grafo, ruta A\*, recorrido DFS y búsqueda BFS | [Ver evidencia](evidencias/actividad6.PNG) |
+| Actividad 7 | Árbol de decisión y recomendaciones | [Ver evidencia](evidencias/actividad7.png.jpeg) |
+| Actividad 8 | Sistema integrado | [Ver evidencia del sistema integrado](evidencias/actividad8.png.jpeg) |
 
-Las evidencias se organizan en la carpeta `evidencias` del repositorio.
+### Vista previa
 
-## 6. Matriz de participación
+**Actividad 2 – Vector y matriz**
+
+![Evidencia Actividad 2](evidencias/actividad2.png)
+
+**Actividad 3 – Lista enlazada**
+
+![Evidencia Actividad 3](evidencias/actividad3.png)
+
+**Actividad 4 – Cola de reservas**
+
+![Evidencia Actividad 4](evidencias/actividad4.png)
+
+**Actividad 5 – Recursividad y Quick Sort**
+
+![Evidencia Actividad 5](evidencias/actividad5.png)
+
+**Actividad 6 – Grafo y búsqueda**
+
+![Evidencia Actividad 6](evidencias/actividad6.PNG)
+
+**Actividad 7 – Árbol de decisión**
+
+![Evidencia Actividad 7](evidencias/actividad7.png.jpeg)
+
+**Actividad 8 – Integración final**
+
+![Evidencia Actividad 8](evidencias/actividad8.png.jpeg)
+
+## 7. Matriz de participación
 
 | Integrante | Desarrollo | Pruebas | Documentación | Exposición | Evidencia de participación |
 |---|---|---|---|---|---|
 | Luisanni Andreina Oviedo Woscichowski | Alta | Alta | Alta | Sí | Desarrollo y pruebas de las actividades 1 y 2. |
-| Geraldine Ana Paola Gomez Atanacio | Alta | Alta | Alta | Sí | Desarrollo y pruebas de la actividad 3. |
+| Geraldine Ana Paola Gómez Atanacio | Alta | Alta | Alta | Sí | Desarrollo y pruebas de la actividad 3. |
 | Carlos César Jiménez Jáuregui | Alta | Alta | Alta | Sí | Desarrollo y pruebas de las actividades 4 y 5. |
 | Luis Cristofer Siñani Yauri | Alta | Alta | Alta | Sí | Desarrollo y pruebas de la actividad 6. |
-| Milthom Wilbert Florez Somcco | Alta | Alta | Alta | Sí | Desarrollo y pruebas de las actividades 7 y 8, incluida la integración final. |
+| Milthom Wilbert Florez Soncco | Alta | Alta | Alta | Sí | Desarrollo y pruebas de las actividades 7 y 8, incluida la integración final. |
 
-## 7. Video de exposición
+## 8. Video de exposición
 
-**Video de YouTube:** [Agregar enlace del video de exposición]
+**Video de YouTube:** [https://www.youtube.com/watch?v=8389S2a5FqU](https://www.youtube.com/watch?v=8389S2a5FqU)
 
 El video presenta:
 
@@ -176,32 +245,32 @@ El video presenta:
 - Justificación de las decisiones técnicas tomadas.
 - Participación y aporte de cada integrante.
 
-## 8. Conclusiones
+## 9. Conclusiones
 
 **Conclusión 1 – Luisanni Andreina Oviedo Woscichowski (Actividades 1 y 2):**
 
-[Incorporar conclusión sobre el planteamiento del problema y el uso de vectores y matrices.]
+Definir desde el inicio las entradas, las restricciones y los procesos permitió elegir bien las estructuras. El vector y la matriz permiten consultar el catálogo y los estantes de forma inmediata y sirven de base para el resto del sistema, aunque su tamaño fijo exige estructuras dinámicas para los datos que cambian.
 
-**Conclusión 2 – Geraldine Ana Paola Gomez Atanacio (Actividad 3):**
+**Conclusión 2 – Geraldine Ana Paola Gómez Atanacio (Actividad 3):**
 
-[Incorporar conclusión sobre la gestión dinámica de libros, préstamos y reservas mediante listas enlazadas.]
+La lista enlazada simple permite insertar préstamos en tiempo constante, O(1), y eliminarlos sin desplazar elementos (la búsqueda del nodo es O(n)). Además mantiene sincronizada la disponibilidad de los libros con el catálogo.
 
 **Conclusión 3 – Carlos César Jiménez Jáuregui (Actividades 4 y 5):**
 
-[Incorporar conclusión sobre el uso de pilas, colas y algoritmos recursivos.]
+La pila (LIFO) permite registrar y deshacer las operaciones más recientes, mientras que la cola (FIFO) garantiza que las reservas se atiendan por orden de llegada. La búsqueda recursiva y Quick Sort muestran la importancia del caso base y del análisis de complejidad.
 
 **Conclusión 4 – Luis Cristofer Siñani Yauri (Actividad 6):**
 
-[Incorporar conclusión sobre la representación de los pasillos mediante grafos y la búsqueda de rutas.]
+El grafo conecta la ubicación lógica del libro con el desplazamiento físico dentro de la biblioteca. A\* calcula la ruta de menor distancia y DFS y BFS exploran el mapa de forma complementaria.
 
-**Conclusión 5 – Milthom Wilbert Florez Somcco (Actividades 7 y 8):**
+**Conclusión 5 – Milthom Wilbert Florez Soncco (Actividades 7 y 8):**
 
-[Incorporar conclusión sobre el árbol de decisión y la integración de las funcionalidades.]
+El árbol de decisión clasifica las preferencias con reglas explícitas y de costo constante para recomendar libros de la sección adecuada. La integración final unificó todos los módulos sobre el catálogo central, logrando un sistema coherente y funcional.
 
 **Conclusión grupal:**
 
-[Incorporar una conclusión sobre la integración de las estructuras de datos y los algoritmos en la solución desarrollada.]
+El proyecto integró estructuras de datos lineales y no lineales, algoritmos recursivos e IA básica en un único sistema bibliotecario. Elegir bien cada estructura mejora el rendimiento, mantiene la consistencia de los datos y resuelve un problema real de gestión y localización de libros.
 
 ---
 
-**Última actualización:** 11/12/2026
+**Última actualización:** 16/12/2026
